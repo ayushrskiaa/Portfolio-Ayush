@@ -13,7 +13,7 @@ body {
   background: #040915;
   color: #f5f9ff;
   font:
-    16px "Space Grotesk Variable",
+    16px "Manrope Variable",
     sans-serif;
 }
 a,
@@ -270,7 +270,7 @@ footer p {
   gap: 5px;
 }
 footer {
-  background: linear-gradient(transparent, #062138bf);
+  background: transparent;
 }
 footer p {
   margin-top: 25px;
@@ -449,10 +449,7 @@ footer .links a:last-child {
   background: linear-gradient(120deg, #a0f7ff, #85c7ff);
   box-shadow: 0 4px 32px #3ecbff27;
 }
-.history details,
-.bio > div {
-  background: #04091560;
-}
+
 @media (max-width: 740px), (max-aspect-ratio: 1/1) {
   .intro h2 {
     font-size: clamp(18px, 5.35vw, 29px);

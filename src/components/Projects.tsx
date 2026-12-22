@@ -62,7 +62,13 @@ function Preview({ index: i }: { index: number }) {
               <text x="12" y="23" fontFamily="monospace" fontSize="13">
                 {k}
               </text>
-              <text x="247" y="25" fill={ink} letterSpacing="3">
+              <text
+                x="247"
+                className="secrets"
+                y="25"
+                fill={ink}
+                letterSpacing="3"
+              >
                 ••••••••
               </text>
             </g>
@@ -85,6 +91,8 @@ function Preview({ index: i }: { index: number }) {
               return (
                 <rect
                   key={j}
+                  className="sample"
+                  style={{ animationDelay: -j * 0.21 + "s" }}
                   x={78 + j * 8}
                   y={224 - h}
                   width="5"
@@ -99,7 +107,12 @@ function Preview({ index: i }: { index: number }) {
         )}
         {i === 2 &&
           ["Preparing", "Ready", "Served"].map((k, j) => (
-            <g key={k} transform={"translate(" + (78 + j * 125) + " 122)"}>
+            <g
+              className="ticket"
+              style={{ animationDelay: j * 0.18 + "s" }}
+              key={k}
+              transform={"translate(" + (78 + j * 125) + " 122)"}
+            >
               <rect width="114" height="108" rx="9" fill="#172234" />
               <text
                 x="13"
@@ -123,7 +136,13 @@ function Preview({ index: i }: { index: number }) {
               ghatna ka vivaran
             </text>
             <path d="M78 169H442" stroke="#fff3" />
-            <text x="78" y="215" fontSize="25" fill={ink}>
+            <text
+              className="translation"
+              x="78"
+              y="215"
+              fontSize="25"
+              fill={ink}
+            >
               घटना का विवरण
             </text>
           </>
@@ -135,7 +154,10 @@ function Preview({ index: i }: { index: number }) {
 export default function Projects() {
   return (
     <section className={"wrap " + styles.work} id="work">
-      <h2>Selected projects</h2>
+      <div className="shellPanel">
+        <h2>Selected projects</h2>
+        <div className="animal" id="shell" aria-hidden />
+      </div>
       <div className={styles.grid}>
         {projects.map((project, i) => (
           <details key={project.repoUrl} className={styles.project}>

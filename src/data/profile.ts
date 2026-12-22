@@ -31,6 +31,7 @@ export type Education = {
 };
 
 export type SkillCategory = {
+  example: string;
   title: string;
   items: string[];
 };
@@ -208,47 +209,52 @@ export const education: Education[] = [
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Data Structures & Algorithms",
-    items: ["Problem solving", "System design basics"],
-  },
-  {
-    title: "Programming Languages",
-    items: ["C++", "JavaScript", "TypeScript", "Python"],
-  },
-  {
-    title: "Frontend",
+    title: "Backend & APIs",
     items: [
-      "Next.js",
-      "React.js",
-      "Redux",
-      "HTML",
-      "CSS",
-      "Tailwind",
-      "Bootstrap",
+      "Django",
+      "Python",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "REST",
+      "WebSockets",
     ],
+    example:
+      "I build Django services at Rupeeflo. Claude Monitor uses FastAPI and WebSockets to stream tool calls.",
   },
   {
-    title: "Backend",
-    items: ["Node.js", "Express.js", "RESTful APIs", "JWT Auth", "Middleware"],
-  },
-  {
-    title: "Databases & Storage",
-    items: ["MongoDB", "Firebase", "MySQL", "Cloudinary"],
-  },
-  {
-    title: "Deployment & DevOps",
+    title: "Frontend & design",
     items: [
-      "Vercel",
-      "Render",
-      "AWS",
+      "React",
+      "TypeScript",
+      "Next.js",
+      "JavaScript",
+      "Redux",
+      "Tailwind CSS",
+      "Figma",
+    ],
+    example:
+      "I designed interfaces in Figma at DataPlay and built reusable React components for Rupeeflo’s internal portals.",
+  },
+  {
+    title: "Data & storage",
+    items: ["Supabase", "MongoDB", "MySQL", "SQLite", "Firebase", "TinyDB"],
+    example:
+      "I used MongoDB for maritime inspections at Zener and TinyDB to keep police reports available offline.",
+  },
+  {
+    title: "Infrastructure & delivery",
+    items: [
       "Docker",
+      "AWS",
       "Kubernetes",
       "GitHub Actions",
+      "Linux",
+      "Git",
+      "Vercel",
     ],
-  },
-  {
-    title: "Tools & Platforms",
-    items: ["Git", "GitHub", "Postman", "Linux", "VS Code"],
+    example:
+      "Claude Monitor uses Vercel and Fly.io. At Zener, our team shortened release cycles by about 15%.",
   },
 ];
 

@@ -1,4 +1,5 @@
 "use client";
+import { diveScene } from "./Deep";
 import { useEffect, useRef } from "react";
 
 const { sin, cos, PI, pow } = Math;
@@ -207,6 +208,14 @@ export default function Ocean({
     if (!ctx) return;
     const c = ctx;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const anchors = ["ray", "shell", "lantern", "contact"].map((id) =>
+      document.getElementById(id)!,
+    );
+    const gauge = document.querySelector<HTMLElement>(".gauge")!;
+    const readout = gauge.querySelector("span")!;
+    const chapters = ["top", "experience", "work", "about", "contact"].map(
+      (id) => document.getElementById(id)!,
+    );
     const hero = document.getElementById("top")!;
     let width = 0,
       height = 0,
@@ -275,7 +284,29 @@ export default function Ocean({
       frame = requestAnimationFrame(draw);
       const { mode, paused } = values.current;
       const still = paused || reduce.matches;
-      const scroll = scrollY;
+      const scroll = Math.max(0, scrollY);
+      if (scroll !== oldScroll || dirty) {
+        const stops = chapters.map((node) => node.offsetTop);
+        stops[4] = Math.min(
+          stops[4],
+          document.documentElement.scrollHeight - innerHeight,
+        );
+        const levels = [0, 200, 1000, 4000, 6000];
+        let meters = 0;
+        for (let i = 1; i < 5; i++)
+          meters +=
+            (levels[i] - levels[i - 1]) *
+            Math.max(
+              0,
+              Math.min(
+                1,
+                (scroll - stops[i - 1]) / Math.max(1, stops[i] - stops[i - 1]),
+              ),
+            );
+        readout.textContent = Math.round(meters) + " m";
+        gauge.style.setProperty("--depth", meters / 60 + "%");
+        gauge.hidden = scroll < heroH * 0.66;
+      }
       if (mode !== oldMode) {
         oldMode = mode;
         flash = still ? 0 : 1;
@@ -311,6 +342,7 @@ export default function Ocean({
         : Math.min(width * 0.163, heroH * 0.25);
       const cx = x + radius * (dx * 0.27 + 0.058 * sin(0.8 * t)),
         cy = y + radius * (dy * 0.26 + 0.055 * cos(t)) - scroll * 0.62;
+      c.globalAlpha = 1 - depth * 0.95;
       halo(
         c,
         width * 0.79,
@@ -364,8 +396,8 @@ export default function Ocean({
         if (i % 13 === 0) halo(c, u, v, r * 6, "#439cff88");
       }
       c.globalAlpha = 1;
-      if (cy > -radius * 4) {
-        c.globalAlpha = 0.35;
+      if (depth < 1 && cy > -radius * 4) {
+        c.globalAlpha = 0.35 * (1 - depth);
         jelly(
           c,
           width * 0.985,
@@ -387,7 +419,7 @@ export default function Ocean({
             false,
             mode,
           );
-        c.globalAlpha = 1 - depth * 0.93;
+        c.globalAlpha = 1 - depth;
         jelly(
           c,
           cx,
@@ -400,19 +432,12 @@ export default function Ocean({
         );
         if (flash) halo(c, cx, cy, radius * 2 * flash, "#9bcfff88");
       }
-      if (depth > 0.34) {
-        c.globalAlpha = Math.min(0.28, (depth - 0.34) * 0.5);
-        const voyage = (scroll - heroH) / height;
-        jelly(
-          c,
-          width * (0.08 + 0.84 * (0.5 - 0.5 * cos(voyage * 2.9))),
-          height * (0.52 + 0.25 * sin(voyage * 3)),
-          Math.min(width * 0.18, 165),
-          0.3 + sin(voyage * 2) * 0.65,
-          t,
-          false,
-          mode,
-        );
+      c.globalAlpha = 1;
+      if (scroll > 0) {
+        c.save();
+        c.globalCompositeOperation = "source-over";
+        diveScene(c, anchors, width, height, t, dx, still);
+        c.restore();
       }
       for (let k = waves.length - 1; k >= 0; k--) {
         const wave = waves[k];
@@ -455,6 +480,7 @@ export default function Ocean({
     }
     const observer = new ResizeObserver(resize);
     observer.observe(hero);
+    observer.observe(document.querySelector("main")!);
     observer.observe(canvas);
     resize();
     frame = requestAnimationFrame(draw);
@@ -467,5 +493,12 @@ export default function Ocean({
       window.removeEventListener("pointerdown", point);
     };
   }, []);
-  return <canvas className="ocean" aria-hidden ref={ref} />;
+  return (
+    <>
+      <canvas className="ocean" aria-hidden ref={ref} />
+      <div className="gauge" aria-hidden hidden>
+        <span /> <i />
+      </div>
+    </>
+  );
 }

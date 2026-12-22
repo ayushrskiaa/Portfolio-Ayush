@@ -1,5 +1,13 @@
 import Projects from "@/components/Projects";
-import { ArrowUpRight, ArrowUp, Plus } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowUp,
+  Plus,
+  Server,
+  PanelsTopLeft,
+  Database,
+  Cloud,
+} from "lucide-react";
 import Hero from "./Hero";
 
 import {
@@ -7,39 +15,49 @@ import {
   experiences,
   contactLinks,
   profileHighlights,
+  skillCategories,
 } from "@/data/profile";
+const stackIcons = [Server, PanelsTopLeft, Database, Cloud];
 export default function Home() {
   return (
     <main>
       <Hero />
       <section className="wrap history" id="experience">
-        <h2>Experience</h2>
-        {experiences.map((job, i) => (
-          <details key={job.role + job.company} open={i === 0}>
-            <summary>
-              <strong>{job.company}</strong>
-              <span>{job.role}</span>
-              <small>{job.period}</small>
-              <Plus size={21} />
-            </summary>
-            <div className="story">
-              <p>{job.summary}</p>
-              {job.bullets.map((b) => (
-                <p key={b}>{b}</p>
-              ))}
-              {job.link && (
-                <a href={job.link}>
-                  {job.company} <ArrowUpRight size={16} />
-                </a>
-              )}
-            </div>
-          </details>
-        ))}
+        <div className="rayPanel">
+          <h2>Experience</h2>
+          <div className="animal" id="ray" aria-hidden />
+        </div>
+        <div className="timeline">
+          {experiences.map((job, i) => (
+            <details key={job.role + job.company} open={i === 0}>
+              <summary>
+                <strong>{job.company}</strong>
+                <span>{job.role}</span>
+                <small>{job.period}</small>
+                <Plus size={21} />
+              </summary>
+              <div className="story">
+                <p>{job.summary}</p>
+                {job.bullets.map((b) => (
+                  <p key={b}>{b}</p>
+                ))}
+                {job.link && (
+                  <a href={job.link}>
+                    {job.company} <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
       </section>
 
       <Projects />
       <section id="about" className="wrap bio">
-        <h2>About me</h2>
+        <div>
+          <h2>About me</h2>
+          <div id="lantern" className="animal" aria-hidden />
+        </div>
         <div>
           <p>
             I’m Ayush, a software engineer based in Bengaluru. I studied
@@ -65,6 +83,28 @@ export default function Home() {
                 <ArrowUpRight size={16} />
               </a>
             ))}
+          </div>
+        </div>
+        <div id="stack" className="stack">
+          <h3>Tech stack</h3>
+          <div className="tools">
+            {skillCategories.map(({ title, items, example }, i) => {
+              const Icon = stackIcons[i];
+              return (
+                <article key={title}>
+                  <h4>
+                    <Icon aria-hidden size={21} strokeWidth={1.6} />
+                    {title}
+                  </h4>
+                  <ul>
+                    {items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <p>{example}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
