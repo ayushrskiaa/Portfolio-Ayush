@@ -50,12 +50,6 @@ export type Insight = {
 
 export const heroContent = {
   name: "Ayush Kumar",
-  headline: "Open to Software Internships & New Grad SDE Roles",
-  subline:
-    "ECE student at IIIT Manipur. Built tools at ISRO, shipped features for maritime and fintech startups, and ranked 270 out of 27k in GSSoC. I pick up new tech fast and care about code that actually works in production.",
-  availability: "Available for internships & full-time offers",
-  location: "Bengaluru • Willing to relocate or work remote",
-  avatar: "https://github.com/ayushrskiaa.png",
   ctaPrimary: {
     label: "Connect on LinkedIn",
     href: "https://www.linkedin.com/in/ayush-kumar-iiitm",
@@ -70,27 +64,16 @@ export const heroContent = {
   },
 };
 
-export const stats = [
-  { label: "LeetCode rating", value: "1794" },
-  { label: "GSooC Rank (An Open Source Program)", value: "270 / 27k" },
-  { label: "Problem Solved (LeetCode+ GeeksforGeeks)", value: "400+" },
-  { label: "Projects Completed", value: "10+" },
-  { label: "Technologies Mastered", value: "20+" },
-  { label: "Years of Coding", value: "3+" },
-];
-
 export const experiences: Experience[] = [
   {
     company: "Rupeeflo",
-    role: "Software Developer Intern",
-    period: "Nov 2025 – Present",
-    location: "Remote",
+    role: "Software Engineer",
+    period: "Full-time · Present",
+    location: "Bengaluru",
     summary:
-      "Working on product features at a fintech startup — full stack, fast pace.",
+      "I work on the Django backend and the customer-facing website and app for people banking in India from abroad.",
     bullets: [
-      "Building and shipping features end-to-end in a TypeScript/React codebase.",
-      "Working with senior engineers on architecture decisions and production deployments.",
-      "Getting deep into fintech — payments, lending flows, and financial data pipelines.",
+      "I started as an intern building internal portals for operations and partner teams. When I moved into a full-time role, my focus shifted to the services behind the product and the screens customers use directly.",
     ],
     link: "https://rupeeflo.com",
   },
@@ -109,7 +92,7 @@ export const experiences: Experience[] = [
     link: "https://www.zenermaritime.com/",
   },
   {
-    company: "ISRO · National Atmospheric Research Laboratory",
+    company: "ISRO · NARL",
     role: "Research Intern",
     period: "Nov 2024 – Jan 2025",
     location: "Gadanki, Andhra Pradesh",
@@ -139,8 +122,7 @@ export const experiences: Experience[] = [
     role: "Open Source Contributor",
     period: "May 2024 – Aug 2024",
     location: "Remote",
-    summary:
-      "Open source contributor — ranked 270 out of 27,000 participants.",
+    summary: "Open source contributor — ranked 270 out of 27,000 participants.",
     bullets: [
       "Merged PRs across React and Node.js repos, focusing on accessibility and i18n fixes.",
       "Reviewed incoming patches and helped newer contributors get their first PRs merged.",
@@ -153,7 +135,14 @@ export const projects: Project[] = [
     title: "VaultEnv — Encrypted Secrets Manager",
     description:
       "CLI tool that stores API keys and credentials in an AES-256-GCM encrypted local vault and injects them into apps at runtime — keeping secrets out of shell environments, logs, and AI agents with zero code changes required.",
-    stack: ["Node.js", "JavaScript", "AES-256-GCM", "PBKDF2", "Commander", "keytar"],
+    stack: [
+      "Node.js",
+      "JavaScript",
+      "AES-256-GCM",
+      "PBKDF2",
+      "Commander",
+      "keytar",
+    ],
     repoUrl: "https://github.com/ayushrskiaa/vaultenv",
     liveUrl: "https://vaultenv-fe.vercel.app",
     image: "https://opengraph.githubassets.com/1/ayushrskiaa/vaultenv",
@@ -166,7 +155,15 @@ export const projects: Project[] = [
     title: "Claude Monitor — Real-Time AI Observability",
     description:
       "Real-time dashboard that streams every Claude Code tool call to a live UI — with multi-tenant API key isolation, automatic flagging of sensitive file access, session filtering, and event distribution charts.",
-    stack: ["Python", "FastAPI", "React", "Vite", "WebSocket", "SQLite", "Fly.io"],
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "Vite",
+      "WebSocket",
+      "SQLite",
+      "Fly.io",
+    ],
     repoUrl: "https://github.com/ayushrskiaa/claude-monitor",
     liveUrl: "https://claude-monitor-fe.vercel.app",
     image: "https://opengraph.githubassets.com/1/ayushrskiaa/claude-monitor",
@@ -204,7 +201,8 @@ export const education: Education[] = [
     program: "B.Tech · Electronics & Communication Engineering",
     period: "2022 – Present",
     location: "Imphal, Manipur",
-    details: "CGPA: 8.01 / 10 · Academic focus on Electronics and Communication Engineering.",
+    details:
+      "CGPA: 8.01 / 10 · Academic focus on Electronics and Communication Engineering.",
   },
 ];
 
@@ -219,7 +217,15 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Frontend",
-    items: ["Next.js", "React.js", "Redux", "HTML", "CSS", "Tailwind", "Bootstrap"],
+    items: [
+      "Next.js",
+      "React.js",
+      "Redux",
+      "HTML",
+      "CSS",
+      "Tailwind",
+      "Bootstrap",
+    ],
   },
   {
     title: "Backend",
@@ -231,7 +237,14 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Deployment & DevOps",
-    items: ["Vercel", "Render", "AWS", "Docker", "Kubernetes", "GitHub Actions"],
+    items: [
+      "Vercel",
+      "Render",
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "GitHub Actions",
+    ],
   },
   {
     title: "Tools & Platforms",
@@ -303,4 +316,3 @@ export const contactLinks = [
     href: "https://www.linkedin.com/in/ayush-kumar-iiitm",
   },
 ];
-
