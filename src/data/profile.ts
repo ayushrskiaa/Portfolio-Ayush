@@ -71,9 +71,9 @@ export const experiences: Experience[] = [
     period: "Full-time · Present",
     location: "Bengaluru",
     summary:
-      "I work on the Django backend and the customer-facing website and app for people banking in India from abroad.",
+      "I build Django services and work on Rupeeflo’s website and mobile app for people banking in India from abroad.",
     bullets: [
-      "I started as an intern building internal portals for operations and partner teams. When I moved into a full-time role, my focus shifted to the services behind the product and the screens customers use directly.",
+      "I started on the internal portals as an intern. I built reusable React components for operations and partner teams, then shifted to customer-facing features and backend development when I joined full-time.",
     ],
     link: "https://rupeeflo.com",
   },
@@ -87,7 +87,7 @@ export const experiences: Experience[] = [
     bullets: [
       "Optimized React rendering and Node.js APIs — cut page load time by ~30%.",
       "Secured REST endpoints for real-time data capture, reduced latency ~20% under load.",
-      "Cut release cycles by ~15% by tightening the review and deployment process.",
+      "I worked with the team on code reviews and sprint planning. We shortened the release cycle by about 15%.",
     ],
     link: "https://www.zenermaritime.com/",
   },

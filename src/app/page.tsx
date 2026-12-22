@@ -48,8 +48,10 @@ export default function Home() {
           <p>
             My favorite part of building software is finding out what slows
             someone down. At DataPlay, that meant interviewing people every week
-            about how they read charts. At Zener, it meant tracing slow
-            inspection screens through React and down to the API.
+            about how they read charts. I turned those conversations into Figma
+            designs that three engineering teams used to build the product. At
+            Zener, it meant tracing slow inspection screens through React and
+            down to the API.
           </p>
           <p>
             I’ve also reviewed open-source contributions and helped first-time

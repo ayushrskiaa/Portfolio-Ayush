@@ -3,185 +3,135 @@ import { projects } from "@/data/profile";
 import styles from "./Projects.module.css";
 
 const art = [
-  {
-    label: "Encrypted secrets manager",
-    sky: ["#252447", "#a7658f", "#ffc578"],
-    pixels: [
-      "......#######.....",
-      ".....#wwwwwwy#....",
-      "....#wwyyyyyyo#...",
-      "....#wy#####yo#...",
-      "....#wy#...#yo#...",
-      "....#yo#...#oo#...",
-      "..###############.",
-      ".#wwwwwwwwwwwwyyo#",
-      ".#wyyyyyyyyyyyyyo#",
-      ".#wyoyyy###yyyoyo#",
-      ".#wyyyy#####yyyyo#",
-      ".#wyyyy#####yyyyo#",
-      ".#yyyyyy###yyyyyo#",
-      ".#yyyyyy###yyyyoo#",
-      ".#yoyyy#####yoyoo#",
-      ".#ooooooooooooooo#",
-      "..###############.",
-    ],
-  },
-  {
-    label: "Live Claude Code activity",
-    sky: ["#171c48", "#635fa5", "#89e2df"],
-    pixels: [
-      ".################.",
-      "#wwwwwwwwwwwwwwwy#",
-      "#wyyyyyyyyyyyyyyo#",
-      "#wy############yo#",
-      "#wy#ddddd#dddd#yo#",
-      "#wy#dddddcdddd#yo#",
-      "#wy#ddcddcdddd#yo#",
-      "#wy#dcdcdcdddd#yo#",
-      "#wy#cccdcdcdcc#yo#",
-      "#wy#dddddddcd#yo#",
-      "#wy############yo#",
-      "#wyyyyyyyyyyyyyyo#",
-      "#wy###yyyyyyyygyo#",
-      "#oooooooooooooooo#",
-      ".################.",
-      "......#oooo#......",
-      "....##yyyyyy##....",
-      "...############...",
-    ],
-  },
-  {
-    label: "Restaurant orders and payments",
-    sky: ["#372144", "#ac4866", "#ff995e"],
-    pixels: [
-      "......######......",
-      "....##wwyyyy##....",
-      "..##wwyyyyywyy##..",
-      ".#wwyywyywyyyyyo#.",
-      ".#wyyyyyyyyywyyom#",
-      "#yyyyyyyyyyyyyooo#",
-      "#oooooooooooooomm#",
-      ".################.",
-      "#ggccgggccgggccgg#",
-      ".##gg###ggg###gg#.",
-      "#rrrrrrrrrrrrrrro#",
-      ".#yyyyyyyyyyyyyy#.",
-      "#mmmyyyymmmmyymmm#",
-      "#mmmmmymmmmmmmmmm#",
-      ".################.",
-      ".#yyyyyyyyyyyyyo#.",
-      "..#ooooooooooom#..",
-      "...############...",
-    ],
-  },
-  {
-    label: "Offline police report writing",
-    sky: ["#19264a", "#4b739f", "#f7b1a9"],
-    pixels: [
-      "...############...",
-      "...#wwwwwwwwwy#...",
-      "...#woooooowwy#...",
-      "...#wwwwwwwwwy#...",
-      "...#wooooooooy#...",
-      "...#wwwwwwwwwy#...",
-      "...#woooowwwwy#...",
-      ".###wwwwwwwwwy###.",
-      "#dd############dd#",
-      ".#cccccccccccccg#.",
-      ".#cggggggggggggd#.",
-      ".#gdwdwdwdwdwdwd#.",
-      "#cddddddddddddddg#",
-      "#gdwdwdwdwdwdwdwd#",
-      "#gddddwwwwwwddddg#",
-      "#gggggggggggggggd#",
-      ".################.",
-    ],
-  },
+  [
+    "Encrypted secrets manager",
+    "#81fdd3",
+    "Local vault",
+    "Secrets stay on this device",
+  ],
+  [
+    "AI observability",
+    "#bc9dff",
+    "Tool activity",
+    "Claude Code · Live session",
+  ],
+  ["Restaurant operations", "#ffb881", "Orders", "Kitchen queue"],
+  [
+    "Offline police report writer",
+    "#74caff",
+    "Transliteration",
+    "Offline · Hindi",
+  ],
 ];
-
-const colors: Record<string, string> = {
-  "#": "#151529",
-  w: "#fff8db",
-  y: "#ffbe67",
-  o: "#d36a45",
-  d: "#313556",
-  g: "#389488",
-  c: "#8bf6d6",
-  r: "#fe6041",
-  m: "#703444",
-};
-
-function Sprite({ index }: { index: number }) {
-  const { sky, pixels } = art[index];
-  const id = "sky-" + index;
+function Preview({ index: i }: { index: number }) {
+  const [, ink, title, subtitle] = art[i];
   return (
-    <svg aria-hidden="true" viewBox="0 0 108 46" shapeRendering="crispEdges">
+    <svg aria-hidden viewBox="0 0 520 260">
       <defs>
-        <linearGradient id={id} x2="0" y2="1">
-          {sky.map((color, i) => (
-            <stop key={color} offset={i / 2} stopColor={color} />
-          ))}
-        </linearGradient>
+        <radialGradient id={"ambient" + i} cx=".55" cy=".9" r=".9">
+          <stop stopColor={ink} stopOpacity=".54" />
+          <stop offset="1" stopColor={ink} stopOpacity=".07" />
+        </radialGradient>
       </defs>
-      <path fill={`url(#${id})`} d="M0 0H108V46H0Z" />
-      {Array.from({ length: 34 }, (_, i) => (
+      <rect width="520" height="260" fill="#051020" />
+      <rect width="520" height="260" fill={"url(#ambient" + i + ")"} />
+      <g className={styles.sprite} fill="#f3faff">
         <rect
-          key={i}
-          x={(i * 73 + index * 9) % 108}
-          y={1 + ((i * i * 7 + index * 11 + i) % 28)}
-          width=".5"
-          height=".5"
-          fill="#fff3de"
-          opacity=".7"
+          x="51"
+          y="37"
+          width="418"
+          height="255"
+          rx="17"
+          fill="#0a1323"
+          stroke={ink}
+          strokeOpacity=".5"
         />
-      ))}
-      <path
-        fill="#fff8db"
-        d="M18 12h1v1h1v1h-1v1h-1v-1h-1v-1h1zM84 24h1v1h1v1h-1v1h-1v-1h-1v-1h1z"
-      />
-      <path
-        fill="#fff0ce"
-        opacity=".33"
-        d="M0 26h11v-1h5v2h7v1H0zM79 17h9v-2h5v-1h7v2h8v2H79zM25 32h12v1H25z"
-      />
-      <path
-        fill="#332451"
-        opacity=".61"
-        d="M0 26h4v2h4v2h4v2h5v2h6v-2h6v2h4v2h8v2h23v-2h8v-2h5v-2h4v-2h8v2h6v-3h3v-2h5v-2h5v21H0z"
-      />
-      <path
-        fill="#19182f"
-        d="M0 32h6v2h6v2h5v2h7v1h8v2h12v1h22v-1h7v-2h10v-1h7v-2h9v-3h5v-2h4v15H0z"
-      />
-      {[1, 5, 8, 13, 19, 26, 81, 90, 95, 101, 105].map((x) => (
-        <path
-          key={x}
-          transform={`translate(${x} ${x < 10 || x > 98 ? 34 : 40}) scale(${0.4 + (x % 4) * 0.25})`}
-          fill="#19182f"
-          d="M0 1v-2h-3v-2h1v-2h1v-2h1v-3h1v3h1v2h1v2h1v2H1v2z"
-        />
-      ))}
-      <g className={styles.sprite} transform="translate(36 5) scale(2)">
-        {pixels.map((row, y) =>
-          [...row].map(
-            (key, x) =>
-              key !== "." && (
+        <text x="78" y="78" fontSize="21" fontWeight="600">
+          {title}
+        </text>
+        <text x="78" y="100" fontSize="13" fill="#a1b2c6">
+          {subtitle}
+        </text>
+        <text x="442" y="76" fontSize="12" textAnchor="end" fill={ink}>
+          Demo
+        </text>
+        {i === 0 &&
+          ["DATABASE_URL", "STRIPE_KEY", "AUTH_TOKEN"].map((k, j) => (
+            <g key={k} transform={"translate(78 " + (119 + 45 * j) + ")"}>
+              <rect width="364" height="36" rx="6" fill={ink} opacity=".07" />
+              <text x="12" y="23" fontFamily="monospace" fontSize="13">
+                {k}
+              </text>
+              <text x="247" y="25" fill={ink} letterSpacing="3">
+                ••••••••
+              </text>
+            </g>
+          ))}
+        {i === 1 && (
+          <g>
+            {[0, 1, 2, 3].map((j) => (
+              <path
+                key={j}
+                d={"M78 " + (122 + j * 34) + "h364"}
+                stroke="#fff2"
+              />
+            ))}
+            {Array.from({ length: 46 }, (_, j) => {
+              const h =
+                14 +
+                ((j * 73) % 29) +
+                Math.sin(j * 0.5) * 12 +
+                Math.pow(Math.sin(j * 0.26), 6) * 58;
+              return (
                 <rect
-                  key={x}
-                  x={x}
-                  y={y}
-                  width="1"
-                  height="1"
-                  fill={colors[key]}
+                  key={j}
+                  x={78 + j * 8}
+                  y={224 - h}
+                  width="5"
+                  height={h}
+                  rx="2"
+                  fill={ink}
+                  opacity={0.4 + h / 180}
                 />
-              ),
-          ),
+              );
+            })}
+          </g>
+        )}
+        {i === 2 &&
+          ["Preparing", "Ready", "Served"].map((k, j) => (
+            <g key={k} transform={"translate(" + (78 + j * 125) + " 122)"}>
+              <rect width="114" height="108" rx="9" fill="#172234" />
+              <text
+                x="13"
+                y="26"
+                fill={j === 1 ? "#73eabf" : ink}
+                fontSize="13"
+              >
+                {k}
+              </text>
+              <text x="13" y="60" fontSize="19">
+                Table {j + 3}
+              </text>
+              <text x="13" y="88" fontSize="14" fill="#a1b2c6">
+                {j + 2} items
+              </text>
+            </g>
+          ))}
+        {i === 3 && (
+          <>
+            <text x="78" y="146" fontSize="19">
+              ghatna ka vivaran
+            </text>
+            <path d="M78 169H442" stroke="#fff3" />
+            <text x="78" y="215" fontSize="25" fill={ink}>
+              घटना का विवरण
+            </text>
+          </>
         )}
       </g>
     </svg>
   );
 }
-
 export default function Projects() {
   return (
     <section className={"wrap " + styles.work} id="work">
@@ -190,12 +140,12 @@ export default function Projects() {
         {projects.map((project, i) => (
           <details key={project.repoUrl} className={styles.project}>
             <summary>
-              <Sprite index={i} />
+              <Preview index={i} />
               <strong>
                 {i === 3 ? "Hinglish → Hindi" : project.title.split(" — ")[0]}
                 <Plus aria-hidden size={23} />
               </strong>
-              <span>{art[i].label}</span>
+              <span>{art[i][0]}</span>
             </summary>
             <p>{project.description}</p>
             <small>{project.stack.join(" · ")}</small>

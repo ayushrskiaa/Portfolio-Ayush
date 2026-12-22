@@ -3,15 +3,15 @@
 }
 :root {
   --mono: "IBM Plex Mono", monospace;
-  --peach: #ffb17c;
+  --foam: #87eaff;
   --line: #ffffff29;
   color-scheme: dark;
   scroll-behavior: smooth;
 }
 body {
   margin: 0;
-  background: #0b1021;
-  color: #fff4df;
+  background: #040915;
+  color: #f5f9ff;
   font:
     16px "Space Grotesk Variable",
     sans-serif;
@@ -30,7 +30,7 @@ button {
 }
 a:hover,
 button:hover {
-  color: var(--peach);
+  color: var(--foam);
 }
 a:focus-visible,
 button:focus-visible,
@@ -50,71 +50,21 @@ summary:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #0d102c;
 }
-.land,
-.sky,
-.hero:after {
+.ocean {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: -2;
+  pointer-events: none;
+}
+.hero:before {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: -2;
-}
-.sky {
-  background: url(/dusk.png) center/100% 100%;
-  image-rendering: pixelated;
-  transition: filter 1s;
-}
-.night .sky {
-  filter: hue-rotate(-55deg) brightness(0.62) saturate(1.3);
-}
-.hero:after {
-  content: "";
   z-index: -1;
-  background:
-    linear-gradient(0deg, #0b1021, transparent 17%),
-    linear-gradient(90deg, #090d27ed, #10102dba 36%, transparent 70%);
-}
-.land b {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: #ffdfa2;
-  box-shadow: 0 0 7px 2px #ff9135;
-  animation: float 6s infinite;
-}
-@keyframes float {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-    translate: 10px -25px;
-  }
-}
-.meteor {
-  position: absolute;
-  top: 14%;
-  left: 61%;
-  width: 110px;
-  height: 2px;
-  rotate: -33deg;
-  background: linear-gradient(90deg, #fff, transparent);
-  animation: fall 9s infinite;
-}
-@keyframes fall {
-  0% {
-    translate: 60px -40px;
-    opacity: 0;
-  }
-  6% {
-    opacity: 1;
-  }
-  17%,
-  100% {
-    translate: -180px 120px;
-    opacity: 0;
-  }
+  background: linear-gradient(90deg, #040915aa, transparent 61%);
 }
 header,
 nav,
@@ -171,7 +121,7 @@ nav {
 }
 .audio[aria-pressed="true"] i {
   animation: wave 0.6s alternate infinite;
-  color: var(--peach);
+  color: var(--foam);
 }
 @keyframes wave {
   to {
@@ -182,7 +132,7 @@ nav {
   display: none;
 }
 .intro {
-  padding-bottom: 6vh;
+  padding-bottom: 2vh;
 }
 .status,
 .horizon,
@@ -201,7 +151,7 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: clamp(58px, 7.65vw, 125px);
+  font-size: clamp(58px, 7.25vw, 125px);
   line-height: 1.04;
   letter-spacing: -0.075em;
   margin: 22px 0;
@@ -212,12 +162,12 @@ h1 span,
 .story a,
 .email,
 .links a:hover {
-  color: var(--peach);
+  color: var(--foam);
 }
 .intro p {
-  font-size: clamp(18px, 1.55vw, 25px);
+  font-size: clamp(18px, 1.38vw, 25px);
   line-height: 1.5;
-  max-width: min(44vw, 26em);
+  max-width: min(42vw, 25em);
   color: #ebe5f6;
   text-wrap: pretty;
 }
@@ -234,7 +184,7 @@ h1 span,
   translate: 0 -3px;
 }
 .actions a:first-child {
-  background: var(--peach);
+  background: var(--foam);
   color: #17132c;
   border-color: transparent;
 }
@@ -247,23 +197,6 @@ h1 span,
 }
 .horizon button {
   padding: 10px 15px;
-}
-.horizon i {
-  background: #ffffff40;
-  border-radius: 20px;
-  width: 29px;
-  padding: 3px;
-}
-.horizon i:after {
-  content: "";
-  display: block;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--peach);
-}
-.night .horizon i:after {
-  translate: 12px;
 }
 .history,
 .bio,
@@ -303,7 +236,7 @@ h2 {
 }
 .history summary:hover strong,
 .history details[open] strong {
-  color: var(--peach);
+  color: var(--foam);
 }
 .history details[open] svg:not(a svg) {
   rotate: 45deg;
@@ -337,7 +270,7 @@ footer p {
   gap: 5px;
 }
 footer {
-  background: linear-gradient(#0b1021, #26204b);
+  background: linear-gradient(transparent, #062138bf);
 }
 footer p {
   margin-top: 25px;
@@ -409,10 +342,10 @@ footer .links a:last-child {
     font-size: 14px;
   }
   .intro {
-    padding: clamp(34px, 7svh, 85px) 0 max(270px, 37svh);
+    padding: clamp(16px, 3svh, 48px) 0 max(244px, 33svh);
   }
   h1 {
-    font-size: 13vw;
+    font-size: 13.7vw;
     margin: 17px 0;
   }
   .intro p {
@@ -427,25 +360,6 @@ footer .links a:last-child {
     padding: 13px 16px;
     font-size: 14px;
     gap: 7px;
-  }
-  .land {
-    top: auto;
-    height: clamp(350px, calc(100% - 398px), 58%);
-    width: 100%;
-    mask-image: linear-gradient(transparent, #000 18%);
-  }
-  .sky {
-    background-size: cover;
-    background-position: 87% bottom;
-  }
-  .hero:after {
-    background: linear-gradient(
-      #10102a00 30%,
-      #10102a77 45%,
-      transparent 55%,
-      transparent 82%,
-      #0b1021
-    );
   }
   .horizon {
     margin-top: auto;
@@ -493,7 +407,132 @@ footer .links a:last-child {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .meteor {
+}
+
+.intro h2 {
+  font-size: clamp(21px, 2.1vw, 36px);
+  margin-bottom: 15px;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  color: #cff4ff;
+}
+.intro p {
+  color: #bdcbdc;
+}
+.status i {
+  border-radius: 50%;
+  background: #7af2ce;
+}
+.proof {
+  margin-top: 24px;
+  color: #98a9c2;
+  font: 13px var(--mono);
+}
+.proof span {
+  color: #d1e7f3;
+}
+.controls {
+  display: flex;
+  gap: 12px;
+}
+.controls button:last-child {
+  padding: 12px;
+}
+.horizon {
+  color: #c7d9ea;
+}
+.horizon button {
+  background: #07152abb;
+  border-color: #ccecff42;
+}
+.actions a:first-child {
+  background: linear-gradient(120deg, #a0f7ff, #85c7ff);
+  box-shadow: 0 4px 32px #3ecbff27;
+}
+.history details,
+.bio > div {
+  background: #04091560;
+}
+@media (max-width: 740px), (max-aspect-ratio: 1/1) {
+  .intro h2 {
+    font-size: clamp(18px, 5.35vw, 29px);
+    margin-bottom: 10px;
+  }
+  .intro p {
+    font-size: clamp(15px, 3.9vw, 21px);
+  }
+  .proof {
+    font-size: clamp(10px, 2.6vw, 13px);
+    margin-top: 16px;
+  }
+  .intro h1 {
+    margin: 13px 0;
+  }
+  .actions {
+    margin-top: 18px;
+  }
+  .horizon span {
+    font-size: 11px;
+  }
+  .horizon .controls {
+    gap: 6px;
+  }
+  .horizon button {
+    padding: 10px 9px;
+  }
+  .horizon button:last-child svg {
+    display: block;
+  }
+  .hero:before {
+    background: linear-gradient(#04091599, transparent 64%, #04091566);
+  }
+}
+@media (max-width: 410px) {
+  .horizon span svg,
+  .horizon em {
     display: none;
+  }
+  .horizon span {
+    flex-wrap: wrap;
+    max-width: 88px;
+    gap: 1px;
+  }
+}
+
+.ocean {
+  background: #040915 url(/ocean1440.webp) center / 100% 100% no-repeat;
+}
+@media (max-width: 740px), (max-aspect-ratio: 1/1) {
+  .ocean {
+    background-image: url(/ocean390.webp);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls button:last-child {
+    display: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .history h2,
+    .bio h2,
+    footer h2,
+    #work h2 {
+      animation: surface linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes surface {
+      from {
+        opacity: 0.25;
+        translate: 0 30px;
+        filter: blur(8px);
+      }
+      to {
+        opacity: 1;
+        translate: 0;
+        filter: none;
+      }
+    }
   }
 }

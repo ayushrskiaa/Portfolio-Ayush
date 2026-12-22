@@ -31,13 +31,13 @@
 }
 .project strong svg {
   transition: transform 0.25s;
-  color: #ffad75;
+  color: var(--foam);
 }
 .project[open] strong svg {
   transform: rotate(45deg);
 }
 .project summary:is(:hover, :focus-visible) strong {
-  color: #ffad75;
+  color: var(--foam);
 }
 .project span,
 .project small {
@@ -62,7 +62,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #ffad75;
+  color: var(--foam);
 }
 .links a:hover {
   text-decoration: underline;
@@ -74,10 +74,10 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .sprite {
-    transition: translate 0.25s;
+    transition: translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
   }
   .project summary:is(:hover, :focus-visible) .sprite {
-    translate: 0 -2px;
+    translate: 0 -9px;
   }
 }
 .work h2 {
