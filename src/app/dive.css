@@ -403,24 +403,8 @@ footer h2 {
   color: var(--foam);
   filter: drop-shadow(0 0 9px #54ceff99);
 }
-.tools ul {
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  list-style: none;
-  gap: 6px 0;
-  margin: 18px 0;
-}
-.tools li {
-  color: #a1eaff;
-  font: 14px/1.55 var(--mono);
-}
-.tools li:not(:last-child):after {
-  content: "·";
-  color: #778cac;
-  margin: 0 9px;
-}
 .bio .tools p {
+  min-height: 5em;
   font-size: 16px;
   max-width: 55ch;
   margin: 0;

@@ -1,3 +1,4 @@
+import Bubbles from "@/components/Bubbles";
 import Projects from "@/components/Projects";
 import {
   ArrowUpRight,
@@ -96,12 +97,7 @@ export default function Home() {
                     <Icon aria-hidden size={21} strokeWidth={1.6} />
                     {title}
                   </h4>
-                  <ul>
-                    {items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <p>{example}</p>
+                  <Bubbles items={items} example={example} />
                 </article>
               );
             })}
