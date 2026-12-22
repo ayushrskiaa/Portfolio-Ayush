@@ -1,0 +1,85 @@
+.work {
+  padding-block: clamp(52px, 7vw, 100px);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 64px) 3vw;
+  align-items: start;
+}
+.project summary {
+  list-style: none;
+  cursor: pointer;
+}
+.project summary::-webkit-details-marker {
+  display: none;
+}
+.project summary > svg {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.project strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(23px, 2.1vw, 34px);
+  margin: 16px 0 4px;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+.project strong svg {
+  transition: transform 0.25s;
+  color: var(--foam);
+}
+.project[open] strong svg {
+  transform: rotate(45deg);
+}
+.project summary:is(:hover, :focus-visible) strong {
+  color: var(--foam);
+}
+.project span,
+.project small {
+  color: #b3b5d1;
+}
+.project p {
+  margin: 18px 0 14px;
+  line-height: 1.65;
+  max-width: 60ch;
+}
+.project small {
+  font-family: var(--mono, monospace);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.links {
+  display: flex;
+  gap: 24px;
+  margin-top: 19px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--foam);
+}
+.links a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sprite {
+    transition: translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .project summary:is(:hover, :focus-visible) .sprite {
+    translate: 0 -9px;
+  }
+}
+.work h2 {
+  margin-bottom: 40px;
+}

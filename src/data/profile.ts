@@ -31,6 +31,7 @@ export type Education = {
 };
 
 export type SkillCategory = {
+  example: string;
   title: string;
   items: string[];
 };
@@ -50,12 +51,6 @@ export type Insight = {
 
 export const heroContent = {
   name: "Ayush Kumar",
-  headline: "Open to Software Internships & New Grad SDE Roles",
-  subline:
-    "ECE student at IIIT Manipur. Built tools at ISRO, shipped features for maritime and fintech startups, and ranked 270 out of 27k in GSSoC. I pick up new tech fast and care about code that actually works in production.",
-  availability: "Available for internships & full-time offers",
-  location: "Bengaluru • Willing to relocate or work remote",
-  avatar: "https://github.com/ayushrskiaa.png",
   ctaPrimary: {
     label: "Connect on LinkedIn",
     href: "https://www.linkedin.com/in/ayush-kumar-iiitm",
@@ -70,27 +65,16 @@ export const heroContent = {
   },
 };
 
-export const stats = [
-  { label: "LeetCode rating", value: "1794" },
-  { label: "GSooC Rank (An Open Source Program)", value: "270 / 27k" },
-  { label: "Problem Solved (LeetCode+ GeeksforGeeks)", value: "400+" },
-  { label: "Projects Completed", value: "10+" },
-  { label: "Technologies Mastered", value: "20+" },
-  { label: "Years of Coding", value: "3+" },
-];
-
 export const experiences: Experience[] = [
   {
     company: "Rupeeflo",
-    role: "Software Developer Intern",
-    period: "Nov 2025 – Present",
-    location: "Remote",
+    role: "Software Engineer",
+    period: "Full-time · Present",
+    location: "Bengaluru",
     summary:
-      "Working on product features at a fintech startup — full stack, fast pace.",
+      "I build Django services and work on Rupeeflo’s website and mobile app for people banking in India from abroad.",
     bullets: [
-      "Building and shipping features end-to-end in a TypeScript/React codebase.",
-      "Working with senior engineers on architecture decisions and production deployments.",
-      "Getting deep into fintech — payments, lending flows, and financial data pipelines.",
+      "I started on the internal portals as an intern. I built reusable React components for operations and partner teams, then shifted to customer-facing features and backend development when I joined full-time.",
     ],
     link: "https://rupeeflo.com",
   },
@@ -104,12 +88,12 @@ export const experiences: Experience[] = [
     bullets: [
       "Optimized React rendering and Node.js APIs — cut page load time by ~30%.",
       "Secured REST endpoints for real-time data capture, reduced latency ~20% under load.",
-      "Cut release cycles by ~15% by tightening the review and deployment process.",
+      "I worked with the team on code reviews and sprint planning. We shortened the release cycle by about 15%.",
     ],
     link: "https://www.zenermaritime.com/",
   },
   {
-    company: "ISRO · National Atmospheric Research Laboratory",
+    company: "ISRO · NARL",
     role: "Research Intern",
     period: "Nov 2024 – Jan 2025",
     location: "Gadanki, Andhra Pradesh",
@@ -139,8 +123,7 @@ export const experiences: Experience[] = [
     role: "Open Source Contributor",
     period: "May 2024 – Aug 2024",
     location: "Remote",
-    summary:
-      "Open source contributor — ranked 270 out of 27,000 participants.",
+    summary: "Open source contributor — ranked 270 out of 27,000 participants.",
     bullets: [
       "Merged PRs across React and Node.js repos, focusing on accessibility and i18n fixes.",
       "Reviewed incoming patches and helped newer contributors get their first PRs merged.",
@@ -153,7 +136,14 @@ export const projects: Project[] = [
     title: "VaultEnv — Encrypted Secrets Manager",
     description:
       "CLI tool that stores API keys and credentials in an AES-256-GCM encrypted local vault and injects them into apps at runtime — keeping secrets out of shell environments, logs, and AI agents with zero code changes required.",
-    stack: ["Node.js", "JavaScript", "AES-256-GCM", "PBKDF2", "Commander", "keytar"],
+    stack: [
+      "Node.js",
+      "JavaScript",
+      "AES-256-GCM",
+      "PBKDF2",
+      "Commander",
+      "keytar",
+    ],
     repoUrl: "https://github.com/ayushrskiaa/vaultenv",
     liveUrl: "https://vaultenv-fe.vercel.app",
     image: "https://opengraph.githubassets.com/1/ayushrskiaa/vaultenv",
@@ -166,7 +156,15 @@ export const projects: Project[] = [
     title: "Claude Monitor — Real-Time AI Observability",
     description:
       "Real-time dashboard that streams every Claude Code tool call to a live UI — with multi-tenant API key isolation, automatic flagging of sensitive file access, session filtering, and event distribution charts.",
-    stack: ["Python", "FastAPI", "React", "Vite", "WebSocket", "SQLite", "Fly.io"],
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "Vite",
+      "WebSocket",
+      "SQLite",
+      "Fly.io",
+    ],
     repoUrl: "https://github.com/ayushrskiaa/claude-monitor",
     liveUrl: "https://claude-monitor-fe.vercel.app",
     image: "https://opengraph.githubassets.com/1/ayushrskiaa/claude-monitor",
@@ -204,38 +202,59 @@ export const education: Education[] = [
     program: "B.Tech · Electronics & Communication Engineering",
     period: "2022 – Present",
     location: "Imphal, Manipur",
-    details: "CGPA: 8.01 / 10 · Academic focus on Electronics and Communication Engineering.",
+    details:
+      "CGPA: 8.01 / 10 · Academic focus on Electronics and Communication Engineering.",
   },
 ];
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Data Structures & Algorithms",
-    items: ["Problem solving", "System design basics"],
+    title: "Backend & APIs",
+    items: [
+      "Django",
+      "Python",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "REST",
+      "WebSockets",
+    ],
+    example:
+      "I build Django services at Rupeeflo. Claude Monitor uses FastAPI and WebSockets to stream tool calls.",
   },
   {
-    title: "Programming Languages",
-    items: ["C++", "JavaScript", "TypeScript", "Python"],
+    title: "Frontend & design",
+    items: [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "JavaScript",
+      "Redux",
+      "Tailwind CSS",
+      "Figma",
+    ],
+    example:
+      "I designed interfaces in Figma at DataPlay and built reusable React components for Rupeeflo’s internal portals.",
   },
   {
-    title: "Frontend",
-    items: ["Next.js", "React.js", "Redux", "HTML", "CSS", "Tailwind", "Bootstrap"],
+    title: "Data & storage",
+    items: ["Supabase", "MongoDB", "MySQL", "SQLite", "Firebase", "TinyDB"],
+    example:
+      "I used MongoDB for maritime inspections at Zener and TinyDB to keep police reports available offline.",
   },
   {
-    title: "Backend",
-    items: ["Node.js", "Express.js", "RESTful APIs", "JWT Auth", "Middleware"],
-  },
-  {
-    title: "Databases & Storage",
-    items: ["MongoDB", "Firebase", "MySQL", "Cloudinary"],
-  },
-  {
-    title: "Deployment & DevOps",
-    items: ["Vercel", "Render", "AWS", "Docker", "Kubernetes", "GitHub Actions"],
-  },
-  {
-    title: "Tools & Platforms",
-    items: ["Git", "GitHub", "Postman", "Linux", "VS Code"],
+    title: "Infrastructure & delivery",
+    items: [
+      "Docker",
+      "AWS",
+      "Kubernetes",
+      "GitHub Actions",
+      "Linux",
+      "Git",
+      "Vercel",
+    ],
+    example:
+      "Claude Monitor uses Vercel and Fly.io. At Zener, our team shortened release cycles by about 15%.",
   },
 ];
 
@@ -303,4 +322,3 @@ export const contactLinks = [
     href: "https://www.linkedin.com/in/ayush-kumar-iiitm",
   },
 ];
-
